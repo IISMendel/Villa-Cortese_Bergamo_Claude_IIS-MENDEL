@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itinerario Bergamo – 23 marzo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d5a3d;
+    --verde-chiaro: #4a8c61;
+    --oro: #c9a84c;
+    --crema: #f7f3ee;
+    --testo: #1a1a1a;
+    --grigio: #6b6b6b;
+    --card-bg: #ffffff;
+    --ombra: rgba(45,90,61,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--testo);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--verde);
+    color: white;
+    padding: 48px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-top: 8px;
+  }
+  .hero-date {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--oro);
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* TIMELINE */
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--oro);
+    display: inline-block;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 0;
+    margin-bottom: 40px;
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .step:nth-child(1) { animation-delay: 0.05s; }
+  .step:nth-child(2) { animation-delay: 0.1s; }
+  .step:nth-child(3) { animation-delay: 0.15s; }
+  .step:nth-child(4) { animation-delay: 0.2s; }
+  .step:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+  }
+  .step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--ombra);
+  }
+  .step-icon.gold {
+    background: var(--oro);
+    color: var(--verde);
+  }
+  .step-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--verde-chiaro), transparent);
+    margin: 6px 0;
+    min-height: 20px;
+  }
+
+  .step-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 16px 18px;
+    flex: 1;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 12px var(--ombra);
+    border-left: 3px solid var(--verde);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .step-card:active {
+    transform: scale(0.98);
+  }
+  .step-card.gold-border {
+    border-left-color: var(--oro);
+  }
+
+  .step-time {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--verde-chiaro);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .step-card.gold-border .step-time {
+    color: #a07a20;
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--testo);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .step-body {
+    font-size: 13.5px;
+    color: var(--grigio);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .step-body strong {
+    color: var(--testo);
+    font-weight: 500;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #edf5f0;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-right: 4px;
+  }
+  .tag.gold {
+    background: #fdf3dc;
+    color: #a07a20;
+  }
+
+  /* BIGLIETTO BLOCK */
+  .biglietto-box {
+    background: var(--verde);
+    color: white;
+    border-radius: 14px;
+    padding: 20px 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px var(--ombra);
+  }
+  .biglietto-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: var(--oro);
+  }
+  .biglietto-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .biglietto-row .b-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .biglietto-row strong {
+    font-weight: 500;
+    color: white;
+  }
+
+  /* PARCHEGGI */
+  .park-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .park-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 12px var(--ombra);
+    border-top: 3px solid var(--verde-chiaro);
+  }
+  .park-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--testo);
+  }
+  .park-card p {
+    font-size: 12.5px;
+    color: var(--grigio);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .park-card .park-price {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde);
+  }
+  .park-map-btn {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    background: var(--verde);
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* RIEPILOGO TABLE */
+  .recap-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--ombra);
+    margin-bottom: 28px;
+    font-size: 13.5px;
+  }
+  .recap-table thead tr {
+    background: var(--verde);
+    color: white;
+  }
+  .recap-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .recap-table tbody tr {
+    border-bottom: 1px solid #f0ebe4;
+    transition: background 0.15s;
+  }
+  .recap-table tbody tr:last-child {
+    border-bottom: none;
+    background: #fdf3dc;
+    font-weight: 600;
+  }
+  .recap-table tbody td {
+    padding: 11px 16px;
+    color: var(--testo);
+    font-weight: 300;
+  }
+  .recap-table tbody td:first-child {
+    font-weight: 700;
+    color: var(--verde);
+    white-space: nowrap;
+  }
+  .recap-table tbody tr:last-child td:first-child {
+    color: #a07a20;
+  }
+
+  /* NOTE */
+  .nota {
+    background: #fff8e6;
+    border-left: 3px solid var(--oro);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--grigio);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .nota strong { color: var(--testo); }
+
+  /* MAPS BUTTON */
+  .maps-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #1a73e8;
+    color: white;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(26,115,232,0.3);
+    margin-bottom: 32px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .maps-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(26,115,232,0.2);
+  }
+  .maps-btn .maps-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .maps-btn-sub {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.85;
+    display: block;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: #aaa;
+    border-top: 1px solid #e8e2da;
+  }
+  footer span {
+    color: var(--verde);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">IIS Gregorio Mendel – Villa Cortese</div>
+  <h1>Itinerario<br>Bergamo Alta</h1>
+  <p class="hero-sub">Workshop · Teaching Beyond Boundaries</p>
+  <div class="hero-date">Lunedì 23 marzo 2026</div>
+</div>
+
+<div class="container">
+
+  <!-- MAPS BUTTON -->
+  <a class="maps-btn" href="https://www.google.com/maps/dir/?api=1&origin=Via+Ferrazzi+15,+Villa+Cortese,+MI&waypoints=Piazza+della+Libert%C3%A0,+Bergamo|Viale+Vittorio+Emanuele+II+64,+Bergamo&destination=Scaletta+Colle+Aperto,+Bergamo&travelmode=driving" target="_blank">
+    <span class="maps-icon">🗺️</span>
+    <span>
+      Apri il percorso completo
+      <span class="maps-btn-sub">Villa Cortese → Parcheggio → Funicolare → Orto Botanico</span>
+    </span>
+  </a>
+
+  <!-- TIMELINE -->
+  <div class="section-title">Le tappe</div>
+
+  <div class="timeline">
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-icon">🚗</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-time">12:30</div>
+        <div class="step-title">Partenza – Villa Cortese</div>
+        <div class="step-body">
+          Via Ferrazzi 15. Prendi la <strong>SP527</strong> verso Busto Arsizio, poi <strong>A8</strong> verso Milano, poi <strong>A4</strong> direzione Bergamo.<br>
+          Esci al casello <strong>"Bergamo"</strong> — è la prima uscita utile sull'A4.
+        </div>
+        <span class="tag">~65 km in autostrada</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-icon">🅿️</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-time">~13:35 – 13:40</div>
+        <div class="step-title">Parcheggio – Centro Bergamo</div>
+        <div class="step-body">
+          Due parcheggi coperti uno accanto all'altro, entrambi a <strong>5 min a piedi</strong> dalla funicolare. Vedi sezione dedicata qui sotto.
+        </div>
+        <span class="tag">24h</span>
+        <span class="tag">~€2.20/ora</span>
+        <span class="tag">Carta OK</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-icon">🚡</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-time">~13:50</div>
+        <div class="step-title">Funicolare – Stazione Inferiore</div>
+        <div class="step-body">
+          <strong>Viale Vittorio Emanuele II 64</strong>, Bergamo bassa.<br>
+          Biglietto <strong>€1.30</strong> · corsa ~5 minuti. Vedi sezione biglietti qui sotto.
+        </div>
+        <span class="tag">ATB – 1 zona</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-icon">🚶</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-time">~14:05</div>
+        <div class="step-title">Arrivo Piazza Mercato delle Scarpe</div>
+        <div class="step-body">
+          Stazione superiore della funicolare, cuore di Città Alta.<br>
+          Da qui <strong>~10-15 min a piedi</strong> verso Colle Aperto seguendo le indicazioni per l'Orto Botanico.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left">
+        <div class="step-icon gold">🌿</div>
+      </div>
+      <div class="step-card gold-border">
+        <div class="step-time">~14:20 — arrivo con anticipo</div>
+        <div class="step-title">Orto Botanico Lorenzo Rota</div>
+        <div class="step-body">
+          <strong>Scaletta Colle Aperto, Bergamo Alta</strong><br>
+          Workshop <em>Teaching Beyond Boundaries</em> — inizio ore <strong>15:00</strong>.
+        </div>
+        <span class="tag gold">40 min di margine ✅</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PARCHEGGI -->
+  <div class="section-title">I parcheggi</div>
+
+  <div class="park-grid">
+    <div class="park-card">
+      <h4>Parcheggio<br>Piazza Libertà</h4>
+      <p>Piazza della Libertà, Bergamo. Grande, 24h. 500m dalla funicolare.</p>
+      <p class="park-price">~€2.20/ora · carta OK</p>
+      <a class="park-map-btn" href="https://maps.app.goo.gl/a6eW8E4XjgD2NcTJ6" target="_blank">📍 Apri in Maps</a>
+    </div>
+    <div class="park-card">
+      <h4>Garage<br>San Marco</h4>
+      <p>Piazza della Repubblica, Bergamo. 24h. 450m dalla funicolare.</p>
+      <p class="park-price">~€2.20/ora · carta OK</p>
+      <a class="park-map-btn" href="https://maps.app.goo.gl/1HjQvqshaSwwGerW7" target="_blank">📍 Apri in Maps</a>
+    </div>
+  </div>
+  <div class="nota">
+    💡 I due parcheggi sono <strong>uno accanto all'altro</strong>: se il primo è pieno, prova l'altro. <strong>Piazza Libertà</strong> è più grande e ha più posti disponibili.
+  </div>
+
+  <!-- BIGLIETTI FUNICOLARE -->
+  <div class="section-title">Biglietto funicolare</div>
+
+  <div class="biglietto-box">
+    <h3>🎫 Come acquistarlo</h3>
+    <div class="biglietto-row">
+      <span class="b-icon">📱</span>
+      <div><strong>App ATB Mobile</strong> — gratuita per iOS e Android. La soluzione più comoda, paghi prima di salire.</div>
+    </div>
+    <div class="biglietto-row">
+      <span class="b-icon">💳</span>
+      <div><strong>Carta contactless a bordo</strong> — tocchi il lettore direttamente sul mezzo, calcola la tariffa migliore.</div>
+    </div>
+    <div class="biglietto-row">
+      <span class="b-icon">🎰</span>
+      <div><strong>Macchinette automatiche</strong> alla stazione inferiore — contanti o carta.</div>
+    </div>
+    <div class="biglietto-row">
+      <span class="b-icon">🏷️</span>
+      <div><strong>Prezzo:</strong> €1.30 · valido 75 minuti · 1 zona ATB.<br>Per il ritorno: timbra un secondo biglietto.</div>
+    </div>
+  </div>
+
+  <!-- RIEPILOGO -->
+  <div class="section-title">Riepilogo orari</div>
+
+  <table class="recap-table">
+    <thead>
+      <tr>
+        <th>Orario</th>
+        <th>Tappa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>12:30</td><td>Partenza Villa Cortese</td></tr>
+      <tr><td>~13:35</td><td>Uscita casello "Bergamo" (A4)</td></tr>
+      <tr><td>~13:40</td><td>Parcheggio in centro Bergamo</td></tr>
+      <tr><td>~13:50</td><td>Stazione funicolare – acquisto biglietto</td></tr>
+      <tr><td>~14:05</td><td>Arrivo Piazza Mercato delle Scarpe, Città Alta</td></tr>
+      <tr><td>~14:20</td><td>Arrivo Orto Botanico Lorenzo Rota</td></tr>
+      <tr><td>15:00 ✅</td><td>Inizio workshop!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nota">
+    ⚠️ <strong>Nota ZTL:</strong> il 23 marzo è un lunedì feriale — la ZTL di Città Alta in fascia pomeridiana riguarda i festivi, non i giorni feriali. Parcheggiando in città bassa non sei comunque toccato dalla ZTL.
+  </div>
+
+</div>
+
+<footer>
+  Itinerario preparato per <span>IIS Gregorio Mendel – Villa Cortese</span> · Workshop Bergamo 23 marzo 2026
+</footer>
+
+</body>
+</html>
